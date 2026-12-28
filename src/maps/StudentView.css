@@ -1,0 +1,96 @@
+.student-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.student-look {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  text-align: center;
+}
+.student-look span {
+  display: inline-block;
+  margin-top: 42px;
+  border-radius: 12px;
+  padding: 5px 11px;
+  color: white;
+  background: #10352de6;
+  font-size: 13px;
+  font-weight: 600;
+}
+.student-tools {
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  border: 1px solid #173f3226;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  pointer-events: auto;
+  font-size: 14px;
+}
+.student-tools:not(.walking) button {
+  padding: 0 12px;
+}
+.student-tools.walking {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 96%;
+  padding: 4px;
+}
+.student-tools select {
+  min-height: 40px;
+  min-width: 0;
+  background: var(--sage);
+  padding-inline: 6px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.student-tools.walking button {
+  flex: none;
+  width: 42px;
+}
+.student-tools.walking button:last-child {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+.student-tools.walking button:last-child:hover {
+  background-color: var(--green);
+}
+@media (min-width: 861px) and (max-width: 1160px) {
+  .student-look {
+    text-align: left;
+    padding-left: 3%;
+  }
+  .student-look span {
+    margin-top: 88px;
+  }
+}
+@media (max-width: 860px) {
+  .student-tools {
+    bottom: 3%;
+    left: 3%;
+    font-size: 13px;
+  }
+  .student-tools select {
+    font-size: 16px;
+  }
+  .student-look span {
+    margin-top: 15px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .student-tools.walking button {
+    width: 36px;
+  }
+}

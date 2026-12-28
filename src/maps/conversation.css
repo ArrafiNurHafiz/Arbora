@@ -1,0 +1,170 @@
+.friend-chat {
+  padding: 18px;
+  width: min(392px, 94vw);
+  margin: auto max(3vw, (100vw - 1660px) / 2) max(4vh, 18px) auto;
+  border: 1px solid var(--line);
+}
+.friend-chat::backdrop {
+  background: #102e281e;
+}
+.friend-chat header {
+  margin: 0 0 12px;
+}
+.friend-chat h2 {
+  font-size: 21px;
+}
+.friend-chat p,
+.my-reply {
+  width: fit-content;
+  margin: 7px 0;
+  padding: 9px 13px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--sage);
+  border-radius: 3px 16px 16px;
+}
+.friend-chat p:last-child {
+  background: #fbebd3;
+}
+.friend-chat b {
+  display: block;
+  font-size: 13px;
+}
+.my-reply {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 16px 3px 16px 16px;
+}
+.chat-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+.chat-choices button {
+  flex: auto;
+  min-height: 42px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  padding: 0 10px;
+}
+.chat-choices svg {
+  width: 16px;
+  height: 16px;
+}
+.chat-choices [aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--sage);
+}
+.talk-button {
+  font-size: 14px;
+  min-height: 42px;
+  padding: 0 13px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+}
+.talk-button:hover,
+.friend-bubble:hover {
+  background: var(--green);
+}
+.plot > .talk-button {
+  position: absolute;
+  left: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+.map-markers > .friend-pin {
+  z-index: -1;
+  min-height: 24px;
+  width: 26px;
+  color: var(--paper);
+  background: var(--green);
+  border-radius: 50%;
+  border: 1.5px solid var(--paper);
+  box-shadow: var(--shadow);
+}
+.friend-pin svg {
+  width: 16px;
+  height: 16px;
+}
+.map-markers .friend-pin:hover {
+  background: var(--ink);
+}
+.friend-bubble {
+  position: absolute;
+  pointer-events: auto;
+  top: 0;
+  left: 0;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: white;
+  font-size: 14px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  max-width: min(280px, 72%);
+}
+.friend-bubble b {
+  display: block;
+  font-size: 13px;
+  color: #ffcf81;
+}
+.friend-bubble:after {
+  position: absolute;
+  content: '';
+  bottom: -6px;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-bottom: none;
+  border-top-color: var(--ink);
+}
+.stage:has(.friend-chat[open]) .friend-bubble {
+  opacity: 0;
+  pointer-events: none;
+}
+.friend-bubble[data-away]:after {
+  display: none;
+}
+.friend-bubble[data-away] span {
+  display: none;
+}
+.friend-bubble:not([data-away]) .away {
+  display: none;
+}
+@media (max-width: 860px) {
+  .friend-chat {
+    margin: auto auto 2dvh;
+    max-height: 70dvh;
+  }
+  .friend-bubble {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .plot > .talk-button,
+  .student-tools:not(.walking) .talk-button {
+    width: 42px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .map-markers > .friend-pin {
+    width: 20px;
+    min-height: 20px;
+  }
+  .friend-pin svg {
+    width: 14px;
+    height: 14px;
+  }
+  .planner .stage:has(.activity-pause) .stamp {
+    max-width: calc(100% - 198px);
+  }
+}
+@media (min-width: 861px) and (max-width: 1230px) {
+  .planner .stage:has(.activity-pause) .map-tools {
+    top: 62px;
+  }
+}

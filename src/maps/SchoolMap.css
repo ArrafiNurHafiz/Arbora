@@ -1,0 +1,68 @@
+.school-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  text-anchor: middle;
+  print-color-adjust: exact;
+}
+
+.school-map__clearance {
+  pointer-events: none;
+  fill: none;
+  stroke: #fffdf1;
+  stroke-width: 0.36;
+}
+
+.school-map__clearance circle:last-child {
+  stroke: #173f32;
+  stroke-width: 0.22;
+}
+
+.school-map__target {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.school-map__target:active .school-map__pin {
+  stroke: #173f32;
+  stroke-width: 0.32;
+}
+
+@media (hover: hover) {
+  .school-map__target:hover .school-map__pin {
+    stroke: #ffad47;
+    stroke-width: 0.32;
+  }
+}
+
+.school-map__target:focus-visible .school-map__pin {
+  stroke: #10372e;
+  stroke-width: 0.35;
+  outline: 0.23px solid #fffdf1;
+  outline-offset: 0.1px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .school-map__grow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: school-map-sprout 440ms cubic-bezier(0.2, 0.8, 0.22, 1) backwards;
+  }
+
+  @keyframes school-map-sprout {
+    from {
+      transform: scale(0.12);
+      opacity: 0.35;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}

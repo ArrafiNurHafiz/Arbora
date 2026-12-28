@@ -1,0 +1,127 @@
+.world-scene,
+.world-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.world-scene {
+  isolation: isolate;
+  container-type: inline-size;
+}
+.world-scene canvas {
+  cursor: grab;
+}
+.world-scene canvas:active {
+  cursor: grabbing;
+}
+.world-scene canvas:focus-visible {
+  outline-offset: -4px;
+}
+.world-labels {
+  pointer-events: none;
+}
+.world-labels > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1.5px solid var(--paper);
+  border-radius: 24px;
+  box-shadow: 0 2px 6px #20383045;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.15;
+  user-select: none;
+}
+.world-labels > :not([style]),
+.world-labels > [hidden] {
+  display: none;
+}
+.world-labels > span {
+  padding: 4px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+.world-labels > .world-district {
+  width: max-content;
+  max-width: min(29cqw, 11rem);
+  padding: 6px 10px;
+  font-size: clamp(11px, 2.9cqw, 14px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.world-district .district-number,
+.world-labels[data-compact] .world-district > span:first-child {
+  display: none;
+}
+.world-labels[data-compact] .world-district {
+  padding: 0;
+  min-width: 22px;
+  line-height: 20px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.world-labels[data-compact] .district-number {
+  display: inline;
+}
+.world-labels > button {
+  pointer-events: auto;
+  z-index: 1;
+  width: var(--world-pin);
+  height: var(--world-pin);
+  min-height: 0;
+  border-radius: 50%;
+}
+.world-labels > button[data-long] {
+  font-size: calc(var(--world-pin) * 0.39);
+  padding: 0;
+}
+.world-labels > button[data-displaced]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: calc(50% + var(--site-x));
+  top: calc(50% + var(--site-y));
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.world-labels > button[aria-pressed='false'] {
+  background: var(--paper);
+  border-color: var(--green);
+  color: var(--ink);
+}
+.world-labels > button svg {
+  width: 70%;
+  height: 70%;
+}
+.world-labels > button[data-hint],
+.world-labels > button:hover:not(:disabled),
+.world-labels > button:focus-visible,
+.world-labels > .world-district[aria-current] {
+  background: #ffbf4c;
+  border-color: var(--ink);
+  color: var(--ink);
+  z-index: 2;
+}
+.world-labels > button[data-hint] {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px #a5560a,
+    0 3px 8px #20383045;
+}
+.world-labels > button:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-labels > button {
+    transition: none;
+  }
+}

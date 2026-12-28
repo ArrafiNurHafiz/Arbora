@@ -1,0 +1,326 @@
+.grove-inspect .score-line strong {
+  font-size: 30px;
+}
+.grove-inspect .foot {
+  display: flex;
+  gap: 6px;
+}
+.grove-inspect .foot button {
+  flex: 1;
+  gap: 6px;
+  font-size: 14px;
+  padding: 0 5px;
+}
+.grove-inspect .foot .quiet svg {
+  color: currentColor;
+}
+.grove-inspect .panel {
+  padding-top: 16px;
+}
+.grove-list button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 8px;
+}
+.grove-list button span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.grove-list button[aria-pressed='true'] {
+  background: var(--sage);
+  box-shadow: inset 3px 0 var(--green);
+}
+dialog:has(.discover) {
+  max-height: 94dvh;
+}
+.discover > button {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 9px;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+}
+.discover > button > svg:first-child {
+  color: var(--green);
+  width: 25px;
+  height: 25px;
+}
+.discover small {
+  display: block;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.discover button[aria-pressed='true'] {
+  background: var(--sage);
+}
+.field-shortcuts {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.field-shortcuts:empty {
+  display: none;
+}
+.field-shortcuts button,
+.guide-link {
+  font-size: 13px;
+  color: var(--green);
+  gap: 5px;
+  flex: 1;
+  padding: 4px;
+  border-radius: 0;
+}
+.field-shortcuts button + button {
+  border-left: 1px solid var(--line);
+}
+.field-shortcuts button svg,
+.guide-link svg {
+  width: 17px;
+  height: 17px;
+}
+.guide-link {
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.guide-link svg:last-child {
+  margin-left: auto;
+}
+.school-tour {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  max-width: calc(100% - 202px);
+  font-size: 14px;
+  padding-left: 14px;
+  border-radius: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  z-index: 7;
+}
+.school-tour b {
+  text-wrap: balance;
+}
+.school-tour button:last-child {
+  color: var(--warn);
+}
+.atlas .atlas__target[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+dialog:has(.field-split) {
+  width: min(94vw, 610px);
+  max-height: 96dvh;
+}
+dialog:has(.lesson) {
+  width: min(94vw, 504px);
+}
+dialog:has(.field-split, .lesson, .discover) header {
+  margin-bottom: 5px;
+}
+.split-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 0 3px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.split-summary strong {
+  font-size: clamp(26px, 4vh, 36px);
+}
+.split-summary div:last-child {
+  text-align: right;
+  color: var(--green);
+}
+.field-split table {
+  border-collapse: collapse;
+  margin-top: 12px;
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+}
+.field-split th:first-child {
+  text-align: left;
+}
+.field-split :is(td, th) {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+.split-loss {
+  color: var(--warn);
+  font-weight: 700;
+}
+.curtain {
+  --split: 50%;
+}
+.curtain,
+.lesson-map {
+  position: relative;
+  width: min(100%, 49dvh);
+  aspect-ratio: 62/50;
+  margin: 12px auto;
+}
+.lesson-map {
+  width: min(100%, 41dvh);
+}
+.curtain div,
+.curtain input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.curtain div div {
+  background: var(--paper);
+}
+.curtain:has(canvas) {
+  width: 100%;
+  aspect-ratio: 1.42;
+  max-height: 43dvh;
+}
+.curtain canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.field-split .row button {
+  white-space: nowrap;
+}
+dialog:has(.curtain canvas) {
+  width: min(94vw, 790px);
+}
+.curtain input[type='range'] {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  direction: ltr;
+}
+.curtain:has(:focus-visible) {
+  outline: 3px solid var(--orange);
+  border-radius: 12px;
+}
+.curtain i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  box-shadow: 0 0 4px var(--ink);
+  display: grid;
+  place-items: center;
+}
+.curtain i svg {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--paper);
+}
+.lesson small.row {
+  gap: 6px;
+}
+.lesson-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.lesson-options button {
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 0;
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+.lesson-options b {
+  font-size: 18px;
+}
+.lesson-options span {
+  font-weight: 450;
+}
+.lesson-options button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 1140px) {
+  .mast .subtitle {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .mast .school-help {
+    display: none;
+  }
+  .school-tour {
+    top: 0;
+    border-radius: 12px;
+    font-size: 12px;
+    padding-left: 7px;
+    max-width: calc(100% - 160px);
+  }
+  .school-tour .icon {
+    width: 35px;
+    min-height: 36px;
+  }
+  .planner .mast .explore-trigger,
+  .home .mast .explore-trigger {
+    width: auto;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .planner .mast .explore-trigger span,
+  .home .mast .explore-trigger span {
+    display: inline;
+    font-size: 13px;
+  }
+  .mast .explore-trigger svg {
+    width: 16px;
+  }
+  .mast .brand {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 470px) {
+  .home .mast .explore-trigger svg {
+    display: none;
+  }
+  .home .mast .launch-missions {
+    padding-inline: 7px;
+  }
+  .field-shortcuts button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 407px) {
+  .home .mast .launch-missions svg,
+  .planner .mast .explore-trigger svg {
+    display: none;
+  }
+  .mast .languages button {
+    min-width: 30px;
+  }
+}
+@media (max-width: 355px) {
+  .planner .mast .explore-trigger span {
+    display: none;
+  }
+  .planner .mast .explore-trigger svg {
+    display: block;
+  }
+}

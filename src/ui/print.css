@@ -1,0 +1,201 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html:root {
+    background: white;
+  }
+  #root > main,
+  #root > dialog {
+    display: none;
+  }
+  section.print {
+    display: block;
+    font-size: 9pt;
+    line-height: 1.3;
+    print-color-adjust: exact;
+  }
+  .print p {
+    line-height: inherit;
+    color: var(--green);
+  }
+  .print header,
+  .print-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3mm;
+  }
+  .print header {
+    align-items: center;
+    padding-bottom: 3mm;
+    border-bottom: 0.6mm solid var(--ink);
+  }
+  .print h1 {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 15pt;
+    letter-spacing: -0.03em;
+    margin-bottom: 1mm;
+  }
+  .print h1 img {
+    width: 8mm;
+    height: 8mm;
+  }
+  .print-score {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 650;
+  }
+  .print-score strong {
+    font-size: 23pt;
+    letter-spacing: -0.035em;
+  }
+  .print h2 {
+    font-size: 12pt;
+  }
+  .print > section {
+    margin-top: 4.5mm;
+  }
+  .print-heading,
+  .print-sites > p,
+  .print-limits h2 {
+    margin-bottom: 1.5mm;
+  }
+
+  .print-overview {
+    display: grid;
+    grid-template-columns: 110mm 1fr;
+    gap: 5mm;
+    margin-top: 3.5mm;
+  }
+  .printed-map {
+    height: 89mm;
+  }
+  .print-results {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 3mm;
+  }
+  .print-results p {
+    margin: 2mm 0;
+  }
+  .print-key {
+    display: flex;
+    gap: 4mm;
+  }
+  .print-key span::before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    width: 3mm;
+    height: 3mm;
+    margin-right: 1.2mm;
+    background: #338779;
+    border: 0.2mm solid var(--soft);
+  }
+  .print-key span + span::before {
+    background: #ffecb9;
+  }
+  .print dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 2mm;
+    margin: 3mm 0 0;
+  }
+  .print dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .print table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: right;
+  }
+  .print tr {
+    height: 6.5mm;
+    border-bottom: 0.2mm solid #a4b9ad;
+  }
+  .print-results tr {
+    height: 7.5mm;
+  }
+  .print thead {
+    background: var(--sage);
+    font-size: 8.5pt;
+  }
+  .print th,
+  .print td {
+    padding: 0 1.5mm;
+  }
+  .print th:first-child {
+    text-align: left;
+  }
+  .print-schedule table {
+    table-layout: fixed;
+    white-space: nowrap;
+  }
+  .print-schedule th:first-child {
+    width: 16mm;
+  }
+  .print-schedule th:nth-child(2) {
+    width: 32mm;
+  }
+  .print-schedule b {
+    display: inline-block;
+    width: 12mm;
+  }
+
+  .print-date::after {
+    content: '';
+    display: inline-block;
+    width: 34mm;
+    margin-left: 2mm;
+    border-bottom: 0.2mm solid var(--soft);
+  }
+  .print-sites h2 span {
+    color: var(--warn);
+  }
+  .print-sites table {
+    height: 58mm;
+    text-align: center;
+  }
+  .print-sites th:last-child {
+    width: 48%;
+    text-align: left;
+  }
+  .print-sites tbody th {
+    font-size: 11pt;
+  }
+  .print-box {
+    display: inline-block;
+    vertical-align: middle;
+    width: 4mm;
+    height: 4mm;
+    border: 0.25mm solid var(--soft);
+  }
+  .print-baseline {
+    height: 64mm;
+    border-bottom: 0.2mm solid var(--soft);
+  }
+
+  .print-limits {
+    font-size: 8.5pt;
+  }
+  .print-limits > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+  .print-limits > p {
+    margin-top: 2mm;
+    padding-top: 2mm;
+    border-top: 0.5mm solid var(--orange);
+    color: var(--ink);
+  }
+}

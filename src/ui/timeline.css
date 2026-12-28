@@ -1,0 +1,90 @@
+.planner .stage .plot {
+  bottom: max(9%, 78px);
+}
+.planner .timeline {
+  display: grid;
+  grid-template-columns: auto auto minmax(34px, 1fr) auto;
+  gap: 5px 12px;
+  padding: 8px 12px 10px 8px;
+  border-radius: 28px;
+  container-type: inline-size;
+}
+.timeline .day-play {
+  width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+.day-play:hover:not(:disabled) {
+  background: var(--green);
+}
+.day-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.day-play .lucide-play {
+  transform: translateX(1px);
+}
+.planner .timeline small,
+.sun-readout {
+  grid-column: 1 / -1;
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+}
+.sun-readout {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.45fr;
+  color: var(--soft);
+}
+.sun-readout div,
+.sun-readout dd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.sun-readout dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sun-readout .lucide {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.25;
+}
+@media (max-width: 860px) {
+  .planner .timeline {
+    gap: 2px 6px;
+    padding: 5px 7px 8px 5px;
+    border-radius: 25px;
+  }
+}
+@container (max-width: 440px) {
+  .sun-readout {
+    font-size: 12px;
+  }
+  .sun-readout .lucide {
+    display: none;
+  }
+}
+@container (max-width: 320px) {
+  .sun-readout div {
+    flex-direction: column;
+    gap: 0;
+  }
+  .timeline .clock svg {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .planner .stage .plot {
+    bottom: 96px;
+  }
+}

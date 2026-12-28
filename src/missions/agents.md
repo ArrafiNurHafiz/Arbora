@@ -1,0 +1,1 @@
+FR-007–008. Semua koordinat dunia adalah meter (e,n) dengan utara positif. Pisahkan geometri, aturan kelulusan dan progres dari renderer. Jangan mengganti nilai simulasi dengan angka dekoratif. Cegah kebocoran progres ke mode bebas. Uji semua bab, urutan buka kawasan, validasi progres, dua bahasa dan fallback 2D.

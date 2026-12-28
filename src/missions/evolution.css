@@ -1,0 +1,162 @@
+.evo-open {
+  border: 1px solid var(--green);
+  width: 100%;
+  margin: 6px 0;
+  font-weight: 700;
+}
+dialog:has(.evo) {
+  width: min(960px, 96vw);
+  max-height: 95dvh;
+  padding: 22px;
+}
+dialog:has(.evo) header {
+  margin: 0 0 6px;
+}
+.evo {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.evo-ribbon {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.evo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(285px, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.evo-atlas {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(315px, 48dvh, 500px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e3ecd9;
+}
+/* Keep the measured strips and trunks visible even on the first campus. */
+.evo-atlas .atlas {
+  --atlas-numbers: inline;
+  --atlas-names: none;
+}
+.evo-atlas .atlas__single > rect,
+.evo-atlas .atlas__single > text {
+  display: none;
+}
+.evo-atlas .atlas__number text {
+  letter-spacing: normal;
+}
+.evo-player {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0;
+}
+.evo-player button:first-child {
+  background: var(--green);
+  color: var(--paper);
+}
+.evo-player input {
+  flex: 1;
+  min-width: 50px;
+  accent-color: var(--green);
+  cursor: pointer;
+  height: 40px;
+}
+.evo-player b {
+  font-size: 13px;
+}
+.evo .evo-title {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 5px;
+}
+.evo-info .modes {
+  margin-top: 10px;
+  display: flex;
+  width: 100%;
+}
+.evo-info .modes button {
+  flex: 1;
+  padding: 0 4px;
+  font-size: 13px;
+  min-height: 40px;
+  white-space: normal;
+}
+.evo-outcomes {
+  margin: 14px 0 0;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+.evo-outcomes span {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.evo-outcomes strong {
+  display: block;
+  font-size: 36px;
+  letter-spacing: -0.05em;
+  line-height: 1.18;
+}
+.evo-outcomes b {
+  font-size: 19px;
+}
+.evo-info p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.evo > small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 7px;
+}
+@media (max-width: 740px) {
+  dialog:has(.evo) {
+    padding: 14px;
+  }
+  .evo-grid {
+    display: block;
+  }
+  .evo-atlas {
+    height: 30dvh;
+  }
+  .evo-ribbon {
+    margin-bottom: 8px;
+  }
+  .evo-player {
+    margin: 4px 0;
+  }
+  .evo-info .modes {
+    margin-top: 6px;
+  }
+  .evo-outcomes {
+    grid-template-columns: 1fr 1.35fr;
+    align-items: start;
+    gap: 12px;
+    padding: 8px 0;
+    margin: 9px 0 0;
+  }
+  .evo-outcomes strong {
+    font-size: 24px;
+  }
+  .evo-outcomes b {
+    font-size: 16px;
+  }
+  .evo .evo-title {
+    font-size: 20px;
+  }
+  .evo-info p,
+  .evo > small {
+    font-size: 12px;
+  }
+}
