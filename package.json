@@ -1,0 +1,42 @@
+{
+  "name": "arbora",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "lint": "eslint src e2e",
+    "test": "vitest run src",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "@gsap/react": "^2",
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "gsap": "^3",
+    "lucide-react": "latest",
+    "react": "^19",
+    "react-dom": "^19",
+    "suncalc": "2.1.4",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "^1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^8",
+    "vitest": "^4"
+  }
+}
